@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agent Trace Timeline</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div>
+          <h1>Agent Trace Timeline</h1>
+          <p id="source-label">Choose a JSONL trace to inspect.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="button secondary" id="load-example">Load example</button>
+          <label class="button primary">
+            Open trace
+            <input id="trace-file" type="file" accept=".jsonl,.ndjson,.json,application/json,text/plain">
+          </label>
+        </div>
+      </header>
+      <div id="message" role="status" aria-live="polite"></div>
+      <div id="viewer" hidden>
+        <dl class="summary" aria-label="Trace totals">
+          <div><dt>Elapsed</dt><dd id="elapsed"></dd></div>
+          <div><dt>Spans</dt><dd id="span-count"></dd></div>
+          <div><dt>Errors</dt><dd id="error-count"></dd></div>
+        </dl>
+        <div class="layout">
+          <section class="panel timeline-panel" aria-label="Span timeline">
+            <div class="filter-bar">
+              <div class="filter-field">
+                <label for="search">Find a span</label>
+                <input type="search" id="search" placeholder="Name or span ID">
+              </div>
+              <div class="filter-field">
+                <label for="status-filter">Status</label>
+                <select id="status-filter">
+                  <option value="all">All spans</option>
+                  <option value="ok">Completed</option>
+                  <option value="error">Errors</option>
+                </select>
+              </div>
+              <p id="result-count" aria-live="polite"></p>
+            </div>
+            <div class="scroll" tabindex="0" role="region" aria-label="Scrollable timeline">
+              <div class="timeline">
+                <div class="axis">
+                  <span class="column-label">Span</span>
+                  <div class="axis-track" id="ticks"></div>
+                </div>
+                <div id="span-rows"></div>
+              </div>
+            </div>
+            <p id="no-results" hidden>No spans match these filters.</p>
+          </section>
+          <aside class="panel details" aria-label="Selected span">
+            <h2 id="detail-title">Span details</h2>
+            <dl id="detail-fields"></dl>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

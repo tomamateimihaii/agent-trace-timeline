@@ -1,0 +1,8 @@
+{"id":"run","name":"Prepare review notes","start_ms":0,"end_ms":1460}
+{"id":"context","parent_id":"run","name":"Read task context","start_ms":80,"end_ms":280}
+{"id":"inspect","parent_id":"run","name":"Inspect deliverables","start_ms":295,"end_ms":910}
+{"id":"parse","parent_id":"inspect","name":"Parse result JSON","start_ms":350,"end_ms":560}
+{"id":"links","parent_id":"inspect","name":"Check source links","start_ms":380,"end_ms":825,"status":"error"}
+{"id":"coverage","parent_id":"inspect","name":"Measure test coverage","start_ms":470,"end_ms":900}
+{"id":"draft","parent_id":"run","name":"Draft review summary","start_ms":920,"end_ms":1320}
+{"id":"save","parent_id":"run","name":"Save review notes","start_ms":1340,"end_ms":1460}
